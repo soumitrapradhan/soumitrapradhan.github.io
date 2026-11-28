@@ -9,7 +9,7 @@ export const projects = [
     tech: ["Python"],
     image: "/projects/password.png",
     repo: "https://github.com/soumitrapradhan/securepass",
-    live: "securepass-wheat.vercel.app",
+    demo: "securepass-wheat.vercel.app",
   },
   {
     name: "URL Phishing Detector",
