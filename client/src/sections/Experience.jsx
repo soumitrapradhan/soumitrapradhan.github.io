@@ -97,7 +97,7 @@ export default function Experience() {
                       rel="noopener noreferrer"
                       className="btn-outline mt-5 !py-2"
                     >
-                      <ExternalLink size={16} /> View Certificate
+                      <ExternalLink size={16} /> Show Credentials
                     </a>
                   )}
                 </div>
