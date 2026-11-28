@@ -7,8 +7,7 @@ export const projects = [
     description:
       "A tool designed to evaluate password strength and provide useful password security recommendations.",
     tech: ["Python"],
-    
-    image: "image: "/projects/password.png",
+    image: "/projects/password.png",
     repo: "https://github.com/soumitrapradhan/securepass",
     live: "https://securepass-wheat.vercel.app/",
   },
