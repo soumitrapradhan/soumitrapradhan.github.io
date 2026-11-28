@@ -70,13 +70,23 @@ export default function Experience() {
                   {e.summary && <p className="mt-4 text-sm leading-relaxed text-muted">{e.summary}</p>}
                   <List title="Responsibilities" items={e.responsibilities} />
                   <List title="Tasks Completed" items={e.tasks} />
-                  {e.skills?.length > 0 && (
+{(e.skills?.length > 0 || e.credentials) && (
                     <div className="mt-4 flex flex-wrap gap-2">
-                      {e.skills.map((s) => (
+                      {e.skills?.map((s) => (
                         <span key={s} className="chip">
                           {s}
                         </span>
                       ))}
+                      {e.credentials && (
+                        <a
+                          href={e.credentials}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="chip transition hover:border-primary/60 hover:text-white"
+                        >
+                          Show Credentials ↗
+                        </a>
+                      )}
                     </div>
                   )}
 
