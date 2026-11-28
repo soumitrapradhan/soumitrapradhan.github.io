@@ -3,16 +3,6 @@
 // repo / demo: leave "" until you have real links.
 export const projects = [
   {
-    name: "URL Phishing Detector",
-    description:
-      "A cybersecurity project designed to analyze URLs and identify suspicious patterns and potential phishing indicators.",
-    tech: ["Python"],
-    status: "In progress",
-    image: "",
-    repo: "",
-    demo: "",
-  },
-  {
     name: "Password Strength Checker",
     description:
       "A tool designed to evaluate password strength and provide useful password security recommendations.",
@@ -22,6 +12,17 @@ export const projects = [
     repo: "",
     demo: "",
   },
+  {
+    name: "URL Phishing Detector",
+    description:
+      "A cybersecurity project designed to analyze URLs and identify suspicious patterns and potential phishing indicators.",
+    tech: ["Python"],
+    status: "In progress",
+    image: "",
+    repo: "",
+    demo: "",
+  },
+  
   
   {
     name: "APKSentinel AI",
