@@ -7,7 +7,7 @@ export const projects = [
     description:
       "A cybersecurity project designed to analyze URLs and identify suspicious patterns and potential phishing indicators.",
     tech: ["Python"],
-    status: "Planned",
+    status: "In progress",
     image: "",
     repo: "",
     demo: "",
@@ -17,27 +17,18 @@ export const projects = [
     description:
       "A tool designed to evaluate password strength and provide useful password security recommendations.",
     tech: ["Python"],
-    status: "Planned",
+    
     image: "",
     repo: "",
     demo: "",
   },
-  {
-    name: "Network Security Assessment Tool",
-    description:
-      "A project focused on basic network assessment and identifying potential weaknesses in authorized lab environments.",
-    tech: ["Python", "Nmap"],
-    status: "Planned",
-    image: "",
-    repo: "",
-    demo: "",
-  },
+  
   {
     name: "APKSentinel AI",
     description:
       "An Android application security analysis platform designed to examine APK files and identify suspicious characteristics and potential security risks.",
     tech: ["Python", "APK Analysis"],
-    status: "Planned",
+    status: "In Progress",
     image: "",
     repo: "",
     demo: "",
