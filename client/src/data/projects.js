@@ -5,7 +5,7 @@ export const projects = [
   {
     name: "Password Strength Checker",
     description:
-      "A tool designed to evaluate password strength and provide useful password security recommendations.",
+      "Developed a cybersecurity web application for real-time password strength assessment, entropy analysis, and security recommendations, featuring cryptographically secure password generation and client-side processing to enhance password security awareness.",
     tech: ["HTML5", "CSS3", "JavaScript", "Web Crypto API", "Python"],
     image: "/projects/password.png",
     repo: "https://github.com/soumitrapradhan/securepass",
