@@ -6,12 +6,15 @@ export const experience = [
     link: "https://www.iqrasecacademy.in/",
     logo: "/logos/iqrasec.png", // e.g. "/logos/iqrasec.png" (put the file in client/public/logos)
     title: "Cybersecurity Scripting & Automation Intern",
-    duration: "Sep 2026 – Present",
+    duration: "Sep 2026 – Oct 2026",
     length: "1 Month",
-    mode: "Virtual (Remote)",
     summary:
       "Selected for a virtual internship at IqraSec Academy (MSME-registered), gaining practical, hands-on and mentored experience in cybersecurity scripting and automation.",
-    responsibilities: [],
+    responsibilities: [
+      "Engaged in hands-on cybersecurity scripting and automation exercises through structured internship tasks and practical assignments.",
+      "Developed problem-solving and analytical skills by working on cybersecurity-related tasks and program requirements.",
+      "Gained practical exposure to scripting, automation concepts, and technical approaches to cybersecurity problem-solving.",
+    ],
     skills: ["Cybersecurity Scripting", "Automation"],
     tasks: [],
   },
