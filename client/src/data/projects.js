@@ -15,7 +15,7 @@ export const projects = [
     name: "URL Phishing Detector",
     description:
       "A cybersecurity project designed to analyze URLs and identify suspicious patterns and potential phishing indicators.",
-    tech: ["Python"],
+    tech: [""],
     status: "In progress",
     image: "",
     repo: "",
@@ -27,7 +27,7 @@ export const projects = [
     name: "APKSentinel AI",
     description:
       "An Android application security analysis platform designed to examine APK files and identify suspicious characteristics and potential security risks.",
-    tech: ["Python", "APK Analysis"],
+    tech: [""], //"Python", "APK Analysis"..etc
     status: "In Progress",
     image: "",
     repo: "",
