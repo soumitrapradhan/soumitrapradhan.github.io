@@ -28,12 +28,15 @@ export default function Projects() {
                     </div>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
-                      {p.tech.map((t) => (
-                        <span key={t} className="chip">
-                          {t}
-                        </span>
-                      ))}
+                      {p.tech
+                        .filter((t) => t && t.trim())
+                        .map((t) => (
+                          <span key={t} className="chip">
+                            {t}
+                          </span>
+                        ))}
                     </div>
+                   
                     <div className="mt-5 flex flex-wrap gap-3">
                       {p.repo && (
                         <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn-outline !py-2">
