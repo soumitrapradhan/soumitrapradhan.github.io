@@ -6,7 +6,7 @@ export const projects = [
     name: "Password Strength Checker",
     description:
       "A tool designed to evaluate password strength and provide useful password security recommendations.",
-    tech:["HTML5"],["CSS3"],["JavaScript"],["Web Crypto API"], ["Python"],
+    tech: ["HTML5", "CSS3", "JavaScript", "Web Crypto API", "Python"],
     image: "/projects/password.png",
     repo: "https://github.com/soumitrapradhan/securepass",
     demo: "https://securepass-wheat.vercel.app/",
