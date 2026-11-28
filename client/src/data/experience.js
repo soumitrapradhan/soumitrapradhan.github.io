@@ -16,12 +16,13 @@ export const experience = [
       "Gained practical exposure to scripting, automation concepts, and technical approaches to cybersecurity problem-solving.",
     ],
     skills: ["Cybersecurity Scripting", "Automation"],
+    credentials: "",  // like- credentials: "/certificates/iqrasec.pdf",
     tasks: [],
   },
   {
     company: "The Indian Society for Technical Education (ISTE)",
       link: "https://www.isteonline.in/",
-    logo: "/logos/iste.png", // e.g. "/logos/iste.png"
+    logo: "/logos/iste.png", // e.g. "/logos/iste.png",
     title: "Student Member",
     duration: "Mar 2026 – Mar 2029",
     length: "3 Years",
