@@ -40,14 +40,16 @@ export default function Projects() {
                           <Github size={16} /> GitHub
                         </a>
                       )}
-                      {link ? (
-                        <a href={link} target="_blank" rel="noopener noreferrer" className="btn-primary !py-2">
-                          <ExternalLink size={16} /> View Project
+                      {p.demo ? (
+                        <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn-primary !py-2">
+                          <ExternalLink size={16} /> Live Demo
                         </a>
                       ) : (
-                        <span className="btn-outline cursor-not-allowed !py-2 opacity-60" aria-disabled="true">
-                          <Lock size={16} /> {p.status === "Planned" ? "Coming Soon" : "Link Soon"}
-                        </span>
+                        !p.repo && (
+                          <span className="btn-outline cursor-not-allowed !py-2 opacity-60" aria-disabled="true">
+                            <Lock size={16} /> {p.status === "Planned" ? "Coming Soon" : "Link Soon"}
+                          </span>
+                        )
                       )}
                     </div>
                   </div>
