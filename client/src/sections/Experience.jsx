@@ -40,7 +40,18 @@ export default function Experience() {
                     )}
                     <div>
                       <h3 className="font-display text-lg font-semibold">{e.title}</h3>
-                      <p className="text-secondary">{e.company}</p>
+                      {e.link ? (
+                        <a
+                          href={e.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-secondary underline-offset-4 hover:underline"
+                        >
+                          {e.company} <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <p className="text-secondary">{e.company}</p>
+                      )}
                     </div>
                   </div>
 
