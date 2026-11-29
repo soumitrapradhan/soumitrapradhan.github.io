@@ -1,7 +1,7 @@
 // icon must be a Lucide icon name registered in sections/Achievements.jsx
 export const achievements = [
   {
-    icon: "Trophy",
+    icon: "/certificates/st.png",
     title: "TryHackMe Gold League – 1st Place Worldwide",
     detail: " Won the weekly Gold League (Aug 2026) with 2604 points.",
   },
