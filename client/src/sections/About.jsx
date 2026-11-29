@@ -41,8 +41,10 @@ export default function About() {
               testing.
             </p>
             <p>
-              I continuously explore cybersecurity concepts through practical labs, CTF challenges, and security learning
-              platforms such as TryHackMe, Hack The Box, and Cisco Networking Academy.
+               Through hands-on cybersecurity labs, CTF challenges, and security learning
+              platforms such as TryHackMe, Hack The Box, and Cisco Networking Academy.I'm continuously
+            developing my practical security skills.
+              
             </p>
             <p>
               My objective is to develop strong technical skills and grow into a cybersecurity professional capable of
