@@ -32,10 +32,7 @@ export default function Hero() {
             enjoy exploring vulnerabilities, understanding attacker techniques, and learning how to strengthen systems
             against cyber threats.
           </p>
-          <p className="mt-4 max-w-xl leading-relaxed text-muted">
-            Through hands-on cybersecurity labs, CTF challenges, and industry learning platforms, I'm continuously
-            developing my practical security skills.
-          </p>
+          
 
           <div className="mt-8 flex flex-wrap gap-3">
             <button onClick={() => go("projects")} className="btn-primary">
