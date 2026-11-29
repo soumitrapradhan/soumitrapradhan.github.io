@@ -3,6 +3,14 @@
 // date: leave "" if unknown – it is hidden automatically.
 export const certifications = [
   {
+    title: "Machine Learning and Emerging Technologies in Cybersecurity (Bootcamp)",
+    issuer: "Haldia Institute of Technology, in association with CIT Kokrajhar (MeitY, Govt. of India)",
+    date: "Nov 2026",
+    image: "/certificates/cyber_Bootcamp_gov.jpeg",
+    verifyUrl: "/certificates/cyber_Bootcamp_gov.jpeg",
+    note: "Certificate of Participation · MCBS Project",
+  },
+  {
     title: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
     date: "Sep 2026",
