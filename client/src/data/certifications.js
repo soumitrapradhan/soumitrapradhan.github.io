@@ -14,7 +14,7 @@ export const certifications = [
     title: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
     date: "Sep 2026",
-    image: "",
+    image: "/certificates/cisco.png",
     verifyUrl: "https://www.credly.com/badges/3b3e8f5f-07e1-42b4-b1e2-16be82f3e813/public_url",
     note: "Verified Credly badge",
     
@@ -23,7 +23,7 @@ export const certifications = [
     title: "Ethical Hacker",
     issuer: "Cisco Networking Academy",
     date: "Oct 2026",
-    image: "",
+    image: "/certificates/cisco.png",
     verifyUrl: "https://www.credly.com/badges/42a88a27-113a-4f2a-99b8-e374f9be7c75/public_url",
      note: "Verified Credly badge",
     
