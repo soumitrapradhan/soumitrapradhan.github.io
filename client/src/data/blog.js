@@ -26,7 +26,7 @@ export const posts = [
     title: "My Cybersecurity Journey: From Curiosity to Cybersecurity",
     category: "Learning Experiences",
     date: "2026-11-05",
-    image: "",
+    image: "/certificates/cyber.png",
     description:
       "How curiosity about hackers and secure systems turned into hands-on labs, CTFs and a goal of building a career in offensive security.",
     content: [
@@ -108,7 +108,7 @@ export const posts = [
     title: "How I Started with Git and GitHub",
     category: "Learning Experiences",
     date: "2026-11-04",
-    image: "",
+    image: "/certificates/git.png",
     description:
       "Why I decided to learn Git and GitHub properly, what I practised, and how it changed the way I build and share my work.",
     content: [
