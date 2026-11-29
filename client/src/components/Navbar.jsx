@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { navLinks, site } from "../data/site.js";
 import { scrollToSection } from "../lib/scroll.js";
+import EnvironmentMenu from "./environment/EnvironmentMenu.jsx";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -29,8 +30,9 @@ export default function Navbar() {
   }, [pathname]);
 
   const go = (id) => {
+    const wasOpen = open;
     setOpen(false);
-    setTimeout(() => scrollToSection(id, navigate, pathname), open ? 350 : 0);
+    setTimeout(() => scrollToSection(id, navigate, pathname), wasOpen ? 350 : 0);
   };
 
   return (
@@ -66,6 +68,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <EnvironmentMenu />
           <a href={site.resume} download className="btn-primary hidden !px-4 !py-2 sm:inline-flex">
             <Download size={16} /> Resume
           </a>

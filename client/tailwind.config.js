@@ -1,26 +1,30 @@
 /** @type {import('tailwindcss').Config} */
+// Colours come from CSS variables (see src/radar.css), so the Radar Environment selector
+// can change the whole site's colours instantly. "<alpha-value>" keeps classes like bg-primary/20 working.
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-  bg: "#020804",
-  surface: "#06130A",
-  card: "#08170C",
-  primary: "#00FF66",
-  secondary: "#22D3EE",
-  muted: "#8FB59B",
-},
-fontFamily: {
-  sans: ["JetBrains Mono", "Fira Code", "monospace"],
-  display: ["JetBrains Mono", "Fira Code", "monospace"],
-},
-backgroundImage: {
-  "brand-gradient": "linear-gradient(135deg, #00FF66 0%, #22D3EE 100%)",
-},
-boxShadow: {
-  glow: "0 0 30px -8px rgba(0,255,102,0.55)",
-},
+        bg: "rgb(var(--c-bg) / <alpha-value>)",
+        surface: "rgb(var(--c-surface) / <alpha-value>)",
+        card: "rgb(var(--c-card) / <alpha-value>)",
+        primary: "rgb(var(--c-primary) / <alpha-value>)",
+        secondary: "rgb(var(--c-secondary) / <alpha-value>)",
+        muted: "rgb(var(--c-muted) / <alpha-value>)",
+      },
+      fontFamily: {
+        sans: ["JetBrains Mono", "Fira Code", "ui-monospace", "monospace"],
+        display: ["JetBrains Mono", "Fira Code", "ui-monospace", "monospace"],
+        mono: ["JetBrains Mono", "Fira Code", "ui-monospace", "monospace"],
+        code: ["Fira Code", "JetBrains Mono", "ui-monospace", "monospace"],
+      },
+      backgroundImage: {
+        "brand-gradient": "linear-gradient(135deg, rgb(var(--c-primary)) 0%, rgb(var(--c-secondary)) 100%)",
+      },
+      boxShadow: {
+        glow: "0 0 32px -10px rgb(var(--c-primary) / 0.55)",
+      },
     },
   },
   plugins: [],

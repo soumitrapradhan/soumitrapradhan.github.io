@@ -1,0 +1,522 @@
+/* =====================================================================
+   ENVIRONMENT SWITCHER – colours, background layers, crossfade, menu.
+   The active environment is stored on <html data-env="matrix|radar|network|blue">.
+   ===================================================================== */
+
+/* ---------- Colours per environment (space-separated RGB for Tailwind alpha) ---------- */
+:root,
+html[data-env="matrix"] {
+  --c-bg: 2 8 5;
+  --c-surface: 6 14 10;
+  --c-card: 9 20 14;
+  --c-primary: 0 255 136;
+  --c-secondary: 45 226 176;
+  --c-muted: 157 178 165;
+  --env-fade: 700ms; /* crossfade length (JS uses 700 too) */
+}
+html[data-env="radar"] {
+  --c-bg: 2 8 5;
+  --c-surface: 6 14 10;
+  --c-card: 9 20 14;
+  --c-primary: 0 255 136;
+  --c-secondary: 45 226 176;
+  --c-muted: 157 178 165;
+}
+html[data-env="network"] {
+  --c-bg: 2 9 8;
+  --c-surface: 6 16 14;
+  --c-card: 9 22 19;
+  --c-primary: 0 255 136;
+  --c-secondary: 34 229 240;
+  --c-muted: 157 184 180;
+}
+html[data-env="blue"],
+html[data-env="bluematrix"] {
+  --c-bg: 2 6 16;
+  --c-surface: 6 12 26;
+  --c-card: 9 17 35;
+  --c-primary: 47 155 255;
+  --c-secondary: 34 229 240;
+  --c-muted: 160 178 205;
+}
+
+/* smooth colour change of the whole site for a moment when the environment is switched */
+body {
+  transition: background-color 0.6s;
+}
+html ::selection {
+  color: #fff;
+  background: rgb(var(--c-primary) / 0.35);
+}
+html .glass-hover:hover {
+  border-color: rgb(var(--c-primary) / 0.5);
+  box-shadow: 0 12px 40px -16px rgb(var(--c-primary) / 0.5), 0 0 0 1px rgb(var(--c-primary) / 0.12);
+}
+
+/* ---------- Background stack: fixed, behind content, never clickable ---------- */
+.env-stack {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgb(var(--c-bg));
+  transition: background-color var(--env-fade);
+}
+.env-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  --fade: 1; /* set from JS in the radar: 1 at top of page, ~0.2 when scrolled */
+}
+.env-layer.in {
+  animation: env-in var(--env-fade) ease forwards;
+}
+.env-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* keeps text and the profile photo readable on top of every environment */
+.env-shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 120% 100% at 50% 45%, transparent 48%, rgb(var(--c-bg) / 0.7) 100%),
+    linear-gradient(90deg, rgb(var(--c-bg) / 0.6) 0%, rgb(var(--c-bg) / 0.3) 45%, transparent 75%);
+}
+
+/* soft ambient lights (per-environment colour comes from the variables above) */
+.env-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.env-glow.a {
+  top: -16%;
+  right: -10%;
+  width: 52vw;
+  height: 52vw;
+  background: rgb(var(--c-primary) / 0.16);
+  animation: env-drift-a 36s ease-in-out infinite;
+}
+.env-glow.b {
+  bottom: -22%;
+  left: -12%;
+  width: 46vw;
+  height: 46vw;
+  background: rgb(var(--c-secondary) / 0.12);
+  animation: env-drift-b 44s ease-in-out infinite;
+}
+
+/* ---------- 01 Matrix ---------- */
+.env-matrix .env-canvas {
+  opacity: 0.42;
+}
+.env-matrix .env-glow.a {
+  background: rgb(0 255 136 / 0.12);
+}
+.env-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+  opacity: 0.55;
+}
+
+/* ---------- 05 Blue Matrix ---------- */
+.env-bluematrix .env-canvas {
+  opacity: 0.5;
+}
+.env-bluematrix .env-glow.a {
+  background: rgb(47 155 255 / 0.16);
+}
+.env-bluematrix .env-glow.b {
+  background: rgb(34 229 240 / 0.1);
+}
+
+/* ---------- 02 Radar ---------- */
+.rd-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgb(0 255 136 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 255 136 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 48%, #000 28%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 48%, #000 28%, transparent 80%);
+}
+.rd-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(125vmin, 1100px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(0 255 136 / 0.2), transparent 62%);
+  opacity: calc(0.35 + 0.65 * var(--fade));
+}
+.rd-map-wrap {
+  position: absolute;
+  inset: 0;
+  opacity: calc(0.3 + 0.6 * var(--fade));
+}
+.rd-map {
+  width: 100%;
+  height: 100%;
+  animation: env-breathe 8s ease-in-out infinite;
+}
+.rd {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(88vmin, 840px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: calc(0.22 + 0.78 * var(--fade));
+}
+.rd-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 5px rgb(0 255 136 / 0.8));
+}
+.rd-ring {
+  fill: none;
+  stroke: rgb(0 255 136 / 0.42);
+  stroke-width: 1;
+}
+.rd-ring-outer {
+  stroke: rgb(0 255 136 / 0.7);
+  stroke-width: 1.5;
+}
+.rd-spoke {
+  stroke: rgb(0 255 136 / 0.22);
+  stroke-width: 0.8;
+}
+.rd-ticks {
+  fill: none;
+  stroke: rgb(0 255 136 / 0.6);
+  stroke-width: 7;
+  stroke-dasharray: 1 5.77;
+}
+.rd-ticks-major {
+  stroke-width: 12;
+  stroke-dasharray: 1.6 32.25;
+  stroke: rgb(0 255 136 / 0.85);
+}
+.rd-core {
+  fill: #00ff88;
+}
+.rd-sweep {
+  position: absolute;
+  inset: 2.5%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg 262deg, rgb(0 255 136 / 0.34) 340deg, rgb(0 255 136 / 0.85) 360deg);
+  animation: env-spin 7s linear infinite;
+  -webkit-mask-image: radial-gradient(circle, transparent 0, #000 10%);
+  mask-image: radial-gradient(circle, transparent 0, #000 10%);
+  will-change: transform;
+}
+.rd-blip {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #2de2b0;
+  box-shadow: 0 0 9px rgb(45 226 176 / 0.9);
+  animation: env-blip var(--t) ease-in-out var(--d) infinite;
+}
+.rd-blip::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgb(45 226 176 / 0.85);
+  animation: env-ping var(--t) ease-out var(--d) infinite;
+}
+
+/* ---------- 04 Cyber Blue ---------- */
+.env-blue .env-glow.a {
+  background: rgb(47 155 255 / 0.2);
+}
+.env-blue .env-glow.b {
+  background: rgb(34 229 240 / 0.12);
+}
+.bl-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgb(47 155 255 / 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(47 155 255 / 0.13) 1px, transparent 1px);
+  background-size: 56px 56px; /* keep equal to `cell` in BlueEnv.jsx */
+  box-shadow: inset 0 0 160px rgb(47 155 255 / 0.12);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 30%, transparent 85%);
+}
+.bl-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26vh;
+  background: linear-gradient(180deg, transparent, rgb(34 229 240 / 0.07), rgb(34 229 240 / 0.2) 92%, transparent);
+  animation: env-scan 7s linear infinite;
+  will-change: transform;
+}
+@media (max-width: 640px) {
+  .bl-grid {
+    background-size: 44px 44px;
+  }
+  .env-glow {
+    filter: blur(60px);
+  }
+}
+
+/* ---------- Environment button + dropdown (navbar) ---------- */
+.env-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 0.7rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(var(--c-primary) / 0.35);
+  background: rgb(var(--c-primary) / 0.06);
+  color: rgb(var(--c-primary));
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 0 14px -4px rgb(var(--c-primary) / 0.45);
+  transition: box-shadow 0.25s, border-color 0.25s, background-color 0.25s;
+}
+.env-btn:hover,
+.env-btn[aria-expanded="true"] {
+  border-color: rgb(var(--c-primary) / 0.75);
+  background: rgb(var(--c-primary) / 0.12);
+  box-shadow: 0 0 20px -2px rgb(var(--c-primary) / 0.6);
+}
+.env-btn:focus-visible,
+.env-item:focus-visible {
+  outline: 2px solid rgb(var(--c-primary));
+  outline-offset: 2px;
+}
+.env-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.6rem);
+  z-index: 60;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 0.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgb(var(--c-primary) / 0.3);
+  background: rgb(var(--c-bg) / 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.8), 0 0 30px -12px rgb(var(--c-primary) / 0.5);
+  transform-origin: top right;
+  animation: env-menu-in 0.18s ease-out;
+}
+.env-menu-title {
+  padding: 0.4rem 0.6rem 0.55rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgb(var(--c-primary) / 0.85);
+}
+.env-item {
+  background: transparent;
+  color: inherit;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem;
+  margin-top: 0.25rem;
+  text-align: left;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.env-item:hover {
+  background: rgb(255 255 255 / 0.05);
+  border-color: rgb(var(--c-primary) / 0.25);
+  transform: translateX(2px);
+}
+.env-item[aria-checked="true"] {
+  border-color: rgb(var(--c-primary) / 0.85);
+  background: rgb(var(--c-primary) / 0.08);
+  box-shadow: 0 0 18px -4px rgb(var(--c-primary) / 0.6), inset 0 0 12px -6px rgb(var(--c-primary) / 0.5);
+}
+.env-thumb {
+  flex: none;
+  width: 3.4rem;
+  height: 2.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  overflow: hidden;
+  position: relative;
+}
+.env-thumb.t-matrix {
+  background: repeating-linear-gradient(90deg, rgb(0 255 136 / 0.55) 0 1px, transparent 1px 6px),
+    linear-gradient(180deg, #020805, #04140b);
+}
+.env-thumb.t-bluematrix {
+  background: repeating-linear-gradient(90deg, rgb(47 155 255 / 0.7) 0 1px, transparent 1px 6px),
+    linear-gradient(180deg, #020610, #06173a);
+}
+.env-thumb.t-radar {
+  background: radial-gradient(circle at 50% 50%, transparent 0 28%, rgb(0 255 136 / 0.55) 29% 31%, transparent 32% 55%, rgb(0 255 136 / 0.4) 56% 58%, transparent 59%),
+    conic-gradient(from 0deg at 50% 50%, transparent 0 250deg, rgb(0 255 136 / 0.7) 360deg), #020805;
+}
+.env-thumb.t-network {
+  background: radial-gradient(circle at 22% 30%, #00ff88 0 2px, transparent 3px), radial-gradient(circle at 70% 24%, #22e5f0 0 2px, transparent 3px),
+    radial-gradient(circle at 48% 72%, #00ff88 0 2px, transparent 3px), radial-gradient(circle at 84% 70%, #22e5f0 0 2px, transparent 3px),
+    linear-gradient(160deg, #020908, #052018);
+}
+.env-thumb.t-blue {
+  background: linear-gradient(rgb(47 155 255 / 0.5) 1px, transparent 1px), linear-gradient(90deg, rgb(47 155 255 / 0.5) 1px, transparent 1px),
+    linear-gradient(160deg, #020610, #07224a);
+  background-size: 9px 9px, 9px 9px, 100% 100%;
+}
+.env-text {
+  min-width: 0;
+  flex: 1;
+}
+.env-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+.env-desc {
+  margin-top: 0.15rem;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: rgb(var(--c-muted));
+}
+.env-active {
+  padding: 0.05rem 0.4rem;
+  border-radius: 9999px;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: rgb(var(--c-bg));
+  background: rgb(var(--c-primary));
+}
+
+/* ---------- Animations (transform / opacity only) ---------- */
+@keyframes env-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes env-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes env-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes env-blip {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes env-ping {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+@keyframes env-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes env-scan {
+  from {
+    transform: translateY(-30vh);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
+@keyframes env-drift-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-5vw, 6vh);
+  }
+}
+@keyframes env-drift-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(6vw, -5vh);
+  }
+}
+
+/* ---------- Respect reduced motion: everything holds still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .env-layer.in {
+    animation-duration: 0.01ms;
+  }
+  .env-glow,
+  .rd-sweep,
+  .rd-blip,
+  .rd-blip::after,
+  .rd-map,
+  .bl-scan,
+  .env-menu {
+    animation: none !important;
+  }
+  .bl-scan {
+    display: none;
+  }
+}
+
+/* phones: the dropdown spans the screen width so it never runs off the edge */
+@media (max-width: 640px) {
+  .env-menu {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    top: 4.25rem;
+    width: auto;
+  }
+}
