@@ -11,20 +11,11 @@ export const achievements = [
     detail: "Rank 164523 with 86 completed rooms.",
   },
   {
-    icon: "BadgeCheck",
-    title: "Cisco Ethical Hacker – Completed",
-    detail: "Cisco Networking Academy course completion (Oct 2026).",
+    icon: "Medal",
+    title: " 15 Cisco Networking Academy Badges  ",
+    detail: "Including Network Defense, Threat Analysis, System Safeguards, Social Engineering Attacks and Tools and Code Analysis",
   },
-  {
-    icon: "GraduationCap",
-    title: "TryHackMe Pre Security – Completed",
-    detail: "Completed the Pre Security learning path (Jul 2026).",
-  },
-  {
-    icon: "GraduationCap",
-    title: "TryHackMe Cyber Security 101 – Completed",
-    detail: "Completed the Cyber Security 101 learning path (Aug 2026).",
-  },
+  
   {
     icon: "Medal",
     title: "14 TryHackMe Badges",
