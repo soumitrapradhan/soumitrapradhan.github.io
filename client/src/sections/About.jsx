@@ -7,7 +7,7 @@ const cards = [
   {
     Icon: Crosshair,
     title: "Career Interests",
-    lines: ["Offensive Security", "Penetration Testing", "Web & Network Exploitation", "Red Teaming & CTFs"],
+    lines: ["Offensive Security", "Social Engineering","Penetration Testing", "Web & Network Exploitation", "Red Teaming & CTFs"],
   },
   {
     Icon: BookOpen,
