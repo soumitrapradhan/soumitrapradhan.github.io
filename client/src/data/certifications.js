@@ -6,7 +6,7 @@ export const certifications = [
     title: "Machine Learning and Emerging Technologies in Cybersecurity (Bootcamp)",
     issuer: "Haldia Institute of Technology, in association with CIT Kokrajhar (MeitY, Govt. of India)",
     date: "Nov 2026",
-    image: "/certificates/cyber_Bootcamp_gov.jpeg",
+    image: "/certificates/meity.png",
     verifyUrl: "/certificates/cyber_Bootcamp_gov.jpeg",
     note: "Certificate of Participation · MCBS Project",
   },
