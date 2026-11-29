@@ -26,6 +26,8 @@ export default function Hero() {
           <h2 className="mt-3 font-display text-xl font-medium text-white/90 sm:text-2xl">{site.headline}</h2>
 
           <p className="mt-6 max-w-xl leading-relaxed text-muted">
+            
+             Curious about how systems break — and passionate about making them more secure.
             I'm a Cybersecurity student passionate about ethical hacking, penetration testing, and digital security. I
             enjoy exploring vulnerabilities, understanding attacker techniques, and learning how to strengthen systems
             against cyber threats.
