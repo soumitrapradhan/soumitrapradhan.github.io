@@ -41,20 +41,20 @@ export default function Navbar() {
         scrolled || open ? "border-b border-white/10 bg-bg/80 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
-      <nav className="container-x flex h-16 items-center justify-between" aria-label="Main navigation">
-        <button onClick={() => go("home")} className="flex items-center gap-2" aria-label="Go to top">
+      <nav className="mx-auto flex h-16 w-full max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-6 2xl:px-10" aria-label="Main navigation">
+        <button onClick={() => go("home")} className="flex shrink-0 items-center gap-2" aria-label="Go to top">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-gradient font-display text-sm font-bold text-black shadow-glow">
             {site.initials}
           </span>
-          <span className="hidden font-display text-sm font-semibold sm:block">{site.name}</span>
+          <span className="hidden whitespace-nowrap font-display text-sm font-semibold sm:block xl:hidden 2xl:block">{site.name}</span>
         </button>
 
-        <ul className="hidden items-center gap-1 xl:flex">
+        <ul className="hidden items-center gap-0.5 xl:flex">
           {navLinks.map((l) => (
             <li key={l.id}>
               <button
                 onClick={() => go(l.id)}
-                className={`rounded-lg px-2.5 py-2 text-sm transition ${
+                className={`whitespace-nowrap rounded-lg px-2 py-2 text-sm transition 2xl:px-2.5 ${
                   active === l.id && pathname === "/" ? "text-white" : "text-muted hover:text-white"
                 }`}
               >
@@ -67,9 +67,9 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <EnvironmentMenu />
-          <a href={site.resume} download className="btn-primary hidden !px-4 !py-2 sm:inline-flex">
+          <a href={site.resume} download className="btn-primary hidden whitespace-nowrap !px-4 !py-2 sm:inline-flex">
             <Download size={16} /> Resume
           </a>
           <button
