@@ -1,5 +1,19 @@
-import { BadgeCheck, Github, Linkedin, Mail, Terminal } from "lucide-react";
+import {
+  Facebook,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  Terminal,
+  BadgeCheck,
+  Twitter,
+} from "lucide-react";
 import { site } from "../data/site.js";
+
+// Add or remove accounts here. Each line is one icon.
+const INSTAGRAM = "https://www.instagram.com/shadow_soumitra?evlk=bmcxNGJqcmhkdXFi";
+const FACEBOOK = "https://www.facebook.com/share/186ys8BygK/";
+const TWITTER = "https://x.com/soumitra989";
 
 export default function Social({ className = "" }) {
   const items = [
@@ -7,10 +21,14 @@ export default function Social({ className = "" }) {
     { href: site.github, label: "GitHub", Icon: Github },
     { href: site.tryhackme, label: "TryHackMe", Icon: Terminal },
     { href: site.credly, label: "Credly", Icon: BadgeCheck },
+    { href: INSTAGRAM, label: "Instagram", Icon: Instagram },
+    { href: FACEBOOK, label: "Facebook", Icon: Facebook },
+    { href: TWITTER, label: "X (Twitter)", Icon: Twitter },
     { href: `mailto:${site.email}`, label: "Email", Icon: Mail },
-  ];
+  ].filter((i) => i.href);
+
   return (
-    <div className={`flex flex-wrap items-center gap-3 ${className}`}>
+    <div className={`flex flex-wrap items-center justify-center gap-3 ${className}`}>
       {items.map(({ href, label, Icon }) => (
         <a
           key={label}
