@@ -33,18 +33,16 @@ export default function About() {
         <div className="grid gap-10 lg:grid-cols-5">
           <Reveal className="space-y-4 leading-relaxed text-muted lg:col-span-2">
             <p>
-              I'm currently pursuing a B.Tech in Computer Science and Engineering (Cybersecurity) at Haldia Institute of
-              Technology.
+              I'm currently pursuing a B.Tech in Computer Science and Engineering (Cybersecurity) at Haldia Institute of Technology.
+              
             </p>
             <p>
-              I am passionate about offensive security, ethical hacking, vulnerability assessment, and penetration
-              testing.
+              I am passionate about offensive security, ethical hacking, vulnerability assessment, and penetration testing.
+              
             </p>
             <p>
-              I continuously explore cybersecurity concepts
-               Through hands-on cybersecurity labs, CTF challenges, and security learning
-              platforms such as TryHackMe, Hack The Box, and Cisco Networking Academy. Also
-            developing my practical security skills.
+              I continuously explore cybersecurity concepts Through hands-on cybersecurity labs, CTF challenges, and security learning
+              platforms such as TryHackMe, Hack The Box, and Cisco Networking Academy. Also developing my practical security skills.
               
             </p>
             <p>
