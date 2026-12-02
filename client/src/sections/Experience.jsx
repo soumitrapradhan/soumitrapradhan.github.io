@@ -71,18 +71,19 @@ export default function Experience() {
                   <List title="Responsibilities" items={e.responsibilities} />
                   <List title="Tasks Completed" items={e.tasks} />
 {(e.skills?.length > 0 || e.credentials) && (
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {e.skills?.map((s) => (
-                        <span key={s} className="chip">
-                          {s}
-                        </span>
-                      ))}
+                    <div className="mt-4">
+                      {e.skills?.length > 0 && (
+                        <>
+                          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-secondary">Tech Stack</p>
+                          <p className="text-sm text-muted">{e.skills.join(", ")}</p>
+                        </>
+                      )}
                       {e.credentials && (
                         <a
                           href={e.credentials}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="chip transition hover:border-primary/60 hover:text-white"
+                          className="mt-3 inline-flex items-center text-sm text-secondary hover:underline"
                         >
                           Show Credentials ↗
                         </a>
