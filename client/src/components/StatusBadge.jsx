@@ -1,7 +1,7 @@
 const styles = {
   Planned: "text-amber-300",
-  "In Progress": "text-sky-300",
-  Active: "text-sky-300",
+  "In Progress": "text-secondary",
+  Active: "text-secondary",
 };
 
 export default function StatusBadge({ status }) {
