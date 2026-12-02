@@ -52,7 +52,7 @@ body {
     @apply btn border border-white/15 bg-white/5 text-white hover:border-primary/60 hover:bg-primary/10;
   }
   .chip {
-    @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-muted;
+    @apply inline-flex items-center text-xs font-medium text-muted;
   }
   .input {
     @apply w-full rounded-xl border border-white/10 bg-surface px-4 py-3 text-sm text-white placeholder:text-muted/60 transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30;
