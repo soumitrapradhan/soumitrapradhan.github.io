@@ -56,13 +56,7 @@ export default function Journey() {
                     <td className="px-4 py-3 font-medium">{c.name}</td>
                     <td className="px-4 py-3 text-muted">{c.platform}</td>
                     <td className="px-4 py-3">
-                      <div className="flex flex-wrap gap-1.5">
-                        {c.skills.map((s) => (
-                          <span key={s} className="chip">
-                            {s}
-                          </span>
-                        ))}
-                      </div>
+                      <span className="text-muted">{c.skills.join(", ")}</span>
                     </td>
                   </tr>
                 ))}
