@@ -15,7 +15,7 @@ export const experience = [
       "Developed problem-solving and analytical skills by working on cybersecurity-related tasks and program requirements.",
       "Gained practical exposure to scripting, automation concepts, and technical approaches to cybersecurity problem-solving.",
     ],
-    skills: ["Cybersecurity Scripting", "Automation"],
+    skills: ["Cybersecurity Scripting", "Automation" , "Technical Problem Solving"],
     credentials: "",  // like- credentials: "/certificates/iqrasec.pdf",
     tasks: [],
   },
