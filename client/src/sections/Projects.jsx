@@ -27,15 +27,12 @@ export default function Projects() {
                       <StatusBadge status={p.status} />
                     </div>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {p.tech
-                        .filter((t) => t && t.trim())
-                        .map((t) => (
-                          <span key={t} className="chip">
-                            {t}
-                          </span>
-                        ))}
-                    </div>
+                   {p.tech?.filter((t) => t && t.trim()).length > 0 && (
+                      <div className="mt-4">
+                        <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-secondary">Tech Stack</p>
+                        <p className="text-sm text-muted">{p.tech.filter((t) => t && t.trim()).join(", ")}</p>
+                      </div>
+                    )}
                    
                     <div className="mt-5 flex flex-wrap gap-3">
                       {p.repo && (
