@@ -1,6 +1,7 @@
 const styles = {
   Planned: "text-amber-300",
   "In Progress": "text-secondary",
+  Pursuing: "text-secondary",
   Active: "text-secondary",
 };
 
