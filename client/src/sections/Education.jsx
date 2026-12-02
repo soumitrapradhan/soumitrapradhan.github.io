@@ -30,7 +30,7 @@ export default function Education() {
                       {e.school}
                       <span className="font-normal text-muted">, {e.location}</span>
                     </h3>
-                    <StatusBadge status={e.status === "Pursuing" ? "In Progress" : e.status} />
+                    <StatusBadge status={e.status === "Pursuing" : e.status} />
                   </div>
                   <p className="mt-1 text-secondary">{e.degree}</p>
                   <p className="mt-2 flex items-center gap-1.5 text-sm text-muted">
