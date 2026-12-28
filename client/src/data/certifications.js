@@ -90,7 +90,7 @@ export const certifications = [
     issuer: "Tech Mahindra Foundation through Skill India Digital Hub",
     date: "Dec 2026",
     image: "/certificates/india.png",
-    credential: "/certificates/skill.jpg",
+    verifyUrl: "/certificates/skill.jpg",
     note: "Certificate of Completion"
   },
  
