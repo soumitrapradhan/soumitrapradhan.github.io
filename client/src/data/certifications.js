@@ -10,6 +10,14 @@ export const certifications = [
     verifyUrl: "/certificates/cyber_Bootcamp_gov.jpeg",
     note: "Certificate of Participation · MCBS Project",
   },
+   {
+    title: "Fundamentals of Deep Learning for Software Engineers",
+    issuer: "Haldia Institute of Technology, in association with CIT Kokrajhar (MeitY, Govt. of India)",
+    date: "Nov-Dec 2026",
+    image: "/certificates/gove.png",
+    verifyUrl: "/certificates/soft.jpg",
+    note: "Certificate of Participation · MCBS Project",
+  },
   {
     title: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
@@ -76,6 +84,14 @@ export const certifications = [
     date: "",
     image: "/certificates/ctf.png",
     verifyUrl: "https://drive.google.com/file/d/1TirOq-Uak_B9-iTEbuXa0THFzdibryNZ/view?usp=sharing",
+  },
+  {
+    title: "Cybersecurity",
+    issuer: "Tech Mahindra Foundation through Skill India Digital Hub",
+    date: "Dec 2026",
+    image: "/certificates/india.png",
+    credential: "/certificates/skill.jpg",
+    note: "Certificate of Completion"
   },
  
 ];
