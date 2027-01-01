@@ -43,7 +43,7 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex h-16 w-full max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-6 2xl:px-10" aria-label="Main navigation">
         <button onClick={() => go("home")} className="flex shrink-0 items-center gap-2" aria-label="Go to top">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-gradient font-display text-sm font-bold text-black shadow-glow">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-gradient font-display text-sm font-bold text-white shadow-glow">
             {site.initials}
           </span>
           <span className="hidden whitespace-nowrap font-display text-sm font-semibold sm:block xl:hidden 2xl:block">{site.name}</span>
