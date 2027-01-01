@@ -520,3 +520,38 @@ html .glass-hover:hover {
     width: auto;
   }
 }
+/* Deep emerald / deep electric blue */
+:root,
+html[data-env="matrix"],
+html[data-env="radar"],
+html[data-env="network"] {
+  --c-secondary: 16 185 129;
+  --c-grad-from: 4 120 87;
+  --c-grad-to: 6 95 70;
+  --c-name-from: 16 185 129;
+  --c-name-to: 5 150 105;
+}
+html[data-env="blue"],
+html[data-env="bluematrix"] {
+  --c-secondary: 77 136 255;
+  --c-grad-from: 0 71 255;
+  --c-grad-to: 0 47 190;
+  --c-name-from: 61 123 255;
+  --c-name-to: 0 82 255;
+}
+
+html .text-gradient {
+  background-image: linear-gradient(135deg, rgb(var(--c-name-from)), rgb(var(--c-name-to)));
+}
+html .btn-primary {
+  color: #fff;
+  box-shadow: 0 0 32px -10px rgb(var(--c-grad-from) / 0.9);
+}
+html .btn-outline {
+  border-color: rgb(var(--c-name-to) / 0.7);
+  background: rgb(var(--c-grad-from) / 0.18);
+}
+html .btn-outline:hover {
+  border-color: rgb(var(--c-name-from));
+  background: rgb(var(--c-grad-from) / 0.4);
+}
