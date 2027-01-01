@@ -525,11 +525,16 @@ html .glass-hover:hover {
 html[data-env="matrix"],
 html[data-env="radar"],
 html[data-env="network"] {
-  --c-secondary: 0 230 92;
-  --c-grad-from: 0 138 55;     /* #008A37 */
-  --c-grad-to: 0 107 43;       /* #006B2B */
-  --c-name-from: 0 230 92;     /* #00E65C */
-  --c-name-to: 0 184 74;       /* #00B84A */
+  --c-secondary: 0 200 83;
+  --c-grad-from: 0 200 83;   /* #00C853 */
+  --c-grad-to: 0 168 70;     /* slightly darker */
+  --c-name-from: 0 200 83;   /* #00C853 */
+  --c-name-to: 0 200 83;
+}
+html[data-env="matrix"] :is(.btn-primary, .bg-brand-gradient),
+html[data-env="radar"] :is(.btn-primary, .bg-brand-gradient),
+html[data-env="network"] :is(.btn-primary, .bg-brand-gradient) {
+  color: #02120a;
 }
 html[data-env="blue"],
 html[data-env="bluematrix"] {
