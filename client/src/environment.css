@@ -525,11 +525,11 @@ html .glass-hover:hover {
 html[data-env="matrix"],
 html[data-env="radar"],
 html[data-env="network"] {
-  --c-secondary: 16 185 129;
-  --c-grad-from: 4 120 87;
-  --c-grad-to: 6 95 70;
-  --c-name-from: 16 185 129;
-  --c-name-to: 5 150 105;
+  --c-secondary: 0 230 92;
+  --c-grad-from: 0 138 55;     /* #008A37 */
+  --c-grad-to: 0 107 43;       /* #006B2B */
+  --c-name-from: 0 230 92;     /* #00E65C */
+  --c-name-to: 0 184 74;       /* #00B84A */
 }
 html[data-env="blue"],
 html[data-env="bluematrix"] {
