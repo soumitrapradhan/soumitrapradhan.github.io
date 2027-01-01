@@ -34,7 +34,7 @@ export default function Experience() {
                     {e.logo ? (
                       <img src={e.logo} alt={`${e.company} logo`} className="h-12 w-12 rounded-xl bg-white/10 object-contain p-1" />
                     ) : (
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-gradient text-black">
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-gradient text-white">
                         <Briefcase size={22} />
                       </span>
                     )}
