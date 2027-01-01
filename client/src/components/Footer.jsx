@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-surface/60">
       <div className="container-x flex flex-col items-center gap-5 py-10 text-center">
-        <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-gradient font-display font-bold text-black shadow-glow">
+        <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-gradient font-display font-bold text-white shadow-glow">
           {site.initials}
         </span>
         <div>
