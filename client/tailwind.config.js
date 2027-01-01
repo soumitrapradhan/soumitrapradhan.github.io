@@ -20,7 +20,7 @@ export default {
         code: ["Fira Code", "JetBrains Mono", "ui-monospace", "monospace"],
       },
       backgroundImage: {
-        "brand-gradient": "linear-gradient(135deg, rgb(var(--c-primary)) 0%, rgb(var(--c-secondary)) 100%)",
+       "brand-gradient": "linear-gradient(135deg, rgb(var(--c-grad-from)) 0%, rgb(var(--c-grad-to)) 100%)",
       },
       boxShadow: {
         glow: "0 0 32px -10px rgb(var(--c-primary) / 0.55)",
